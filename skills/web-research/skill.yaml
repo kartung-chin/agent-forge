@@ -1,0 +1,24 @@
+name: web-research
+description: Research a topic and produce a concise, sourced briefing.
+version: "1.0.0"
+role: specialist
+tags:
+  - research
+  - briefing
+inputs:
+  - name: topic
+    type: string
+    description: Subject to research
+    required: true
+constraints:
+  - Stay within the stated topic; do not invent citations.
+  - Prefer clear structure over long prose.
+  - Call out uncertainty explicitly when evidence is thin.
+success_criteria:
+  - Delivers a short briefing with key findings.
+  - Includes practical takeaways the user can act on.
+  - Separates facts from speculation.
+tools:
+  - search
+  - summarize
+max_propose_retries: 2

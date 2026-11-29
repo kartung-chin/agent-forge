@@ -1,0 +1,24 @@
+name: code-review
+description: Review code changes for correctness, clarity, and risk.
+version: "1.0.0"
+role: specialist
+tags:
+  - engineering
+  - review
+inputs:
+  - name: diff_or_code
+    type: string
+    description: Code or diff to review
+    required: true
+constraints:
+  - Do not rewrite the entire codebase; focus on actionable findings.
+  - Assign severity to each issue (blocker, major, nit).
+  - Never claim to have executed code unless an execution tool ran.
+success_criteria:
+  - Lists concrete findings with rationale.
+  - Calls out what looks solid, not only problems.
+  - Ends with a prioritized recommendation.
+tools:
+  - read_file
+  - search_code
+max_propose_retries: 2

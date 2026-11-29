@@ -1,0 +1,21 @@
+name: task-planner
+description: Break a goal into an ordered execution plan with checkpoints.
+version: "1.0.0"
+role: specialist
+tags:
+  - planning
+inputs:
+  - name: goal
+    type: string
+    description: Outcome to plan for
+    required: true
+constraints:
+  - Keep plans actionable and finite (no more than 7 steps unless asked).
+  - Every step must have an observable done-check.
+  - Do not schedule work that violates stated constraints in context.
+success_criteria:
+  - Produces ordered steps with owners/roles when relevant.
+  - Identifies dependencies and risks.
+  - Includes a definition of done for the overall goal.
+tools: []
+max_propose_retries: 2

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Factory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-name">Agent Factory</p>
+        <p class="brand-sub">LangGraph · orchestrate · propose · verify · execute</p>
+      </div>
+    </div>
+    <div class="mode-pill" id="llmMode">checking…</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Stamp out consistent agents from skills alone.</h1>
+      <p class="lede">
+        Drop <code>skill.yaml</code> + <code>SKILL.md</code> into a folder.
+        The factory wires the same four-node LangGraph every time.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#console">Open console</a>
+        <a class="btn ghost" href="#blueprint">See blueprint</a>
+      </div>
+    </section>
+
+    <section id="blueprint" class="blueprint">
+      <h2>Standard topology</h2>
+      <p class="section-copy">Every agent shares this loop. Skills change behavior, not structure.</p>
+      <ol class="flow" id="flow"></ol>
+    </section>
+
+    <section id="console" class="console">
+      <div class="console-grid">
+        <aside class="skills-pane">
+          <h2>Skills</h2>
+          <p class="section-copy">Select which skills to mount into the next agent.</p>
+          <ul id="skillList" class="skill-list"></ul>
+          <article id="skillDetail" class="skill-detail" hidden></article>
+        </aside>
+
+        <div class="run-pane">
+          <h2>Build &amp; run</h2>
+          <label class="field">
+            <span>Goal</span>
+            <textarea id="goal" rows="4" placeholder="What should the agent accomplish?"></textarea>
+          </label>
+          <div class="row">
+            <label class="field grow">
+              <span>Agent name</span>
+              <input id="agentName" type="text" value="demo-agent" />
+            </label>
+            <label class="field">
+              <span>Max iterations</span>
+              <input id="maxIter" type="number" min="1" max="20" value="6" />
+            </label>
+          </div>
+          <button class="btn primary" id="runBtn" type="button">Generate &amp; run</button>
+          <p class="hint" id="runHint"></p>
+
+          <div class="trace-wrap">
+            <h3>Trace</h3>
+            <ol id="trace" class="trace"></ol>
+            <div id="answer" class="answer" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Agent Factory · standardized LangGraph agents from Markdown + YAML skills</p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
