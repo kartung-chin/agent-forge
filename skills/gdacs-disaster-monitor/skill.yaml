@@ -1,0 +1,53 @@
+name: gdacs-disaster-monitor
+description: >
+  Monitor natural disasters from GDACS (Global Disaster Alert and Coordination
+  System) and produce a prioritized situational briefing.
+version: "1.0.0"
+role: specialist
+tags:
+  - disasters
+  - gdacs
+  - monitoring
+  - humanitarian
+inputs:
+  - name: query
+    type: string
+    description: >
+      What to monitor — e.g. "red/orange alerts worldwide last 7 days",
+      "earthquakes in Japan", "active cyclones", or a country/region focus.
+    required: true
+  - name: alert_levels
+    type: array
+    description: Alert levels to include (green, orange, red). Defaults to orange+red.
+    required: false
+  - name: event_types
+    type: array
+    description: >
+      Hazard codes to include: EQ (earthquake), TC (tropical cyclone),
+      FL (flood), VO (volcano), DR (drought), WF (wildfire). Empty = all.
+    required: false
+  - name: from_date
+    type: string
+    description: Inclusive start date (YYYY-MM-DD). Optional.
+    required: false
+  - name: to_date
+    type: string
+    description: Inclusive end date (YYYY-MM-DD). Optional.
+    required: false
+constraints:
+  - Use only GDACS public feeds/API as the primary source; do not invent events.
+  - Attribute every briefing to "Global Disaster Alert and Coordination System, GDACS".
+  - Treat GDACS output as indicative — never present it as a substitute for national alerts or operational decision-making.
+  - Prefer Red, then Orange, then Green when ranking; call out population exposure and vulnerability when present.
+  - Cap the briefing at the most material events (default ≤10) unless the user asks for a full dump.
+  - When live fetch tools are unavailable, say so and outline the exact GDACS URLs/queries you would run.
+success_criteria:
+  - States the monitoring window, filters (alert levels, event types, geography), and data source.
+  - Lists prioritized events with type, alert level, location/countries, dates, and GDACS report URL when known.
+  - Separates confirmed feed facts from inference or gaps.
+  - Ends with watch-list items and recommended next checks (e.g. re-poll cadence).
+tools:
+  - http_get
+  - search
+  - summarize
+max_propose_retries: 2

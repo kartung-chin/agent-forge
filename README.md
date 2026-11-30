@@ -37,7 +37,14 @@ Each skill is a directory:
 skills/web-research/
   skill.yaml   # contract: name, constraints, success criteria, tools
   SKILL.md     # natural-language instructions for propose/verify/execute
+
+skills/gdacs-disaster-monitor/
+  skill.yaml   # GDACS monitoring contract (filters, constraints, tools)
+  SKILL.md     # how to query GDACS feeds/API and brief priority alerts
 ```
+
+Example: stamp a GDACS monitor with `uv run python examples/run_gdacs_monitor.py`
+or `uv run agent-factory run "Monitor red/orange GDACS alerts for the last 7 days"`.
 
 ### `skill.yaml`
 
